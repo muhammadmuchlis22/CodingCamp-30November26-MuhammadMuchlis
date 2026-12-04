@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Theme toggle (top-right) -->
+  <header class="top-bar">
+    <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme">🌙 Theme</button>
+  </header>
+
+  <!-- Greeting header: time, date, greeting, name edit -->
+  <section id="greeting-section" class="greeting">
+    <p id="clock" class="clock">--:--</p>
+    <p id="date" class="date">&nbsp;</p>
+    <h1 id="greeting-text">Hello</h1>
+    <form id="name-form" class="name-form">
+      <input
+        id="name-input"
+        type="text"
+        placeholder="Enter your name"
+        autocomplete="name"
+        aria-label="Your name"
+      />
+      <button type="submit" id="name-save">Save</button>
+      <button type="button" id="name-clear">Clear</button>
+    </form>
+  </section>
+
+  <!-- Focus timer: display + start/stop/reset -->
+  <section id="timer-section" class="panel">
+    <h2>Focus Timer</h2>
+    <p id="timer-display" class="timer-display">25:00</p>
+    <div class="timer-controls">
+      <button type="button" id="timer-start">Start</button>
+      <button type="button" id="timer-stop">Stop</button>
+      <button type="button" id="timer-reset">Reset</button>
+    </div>
+  </section>
+
+  <!-- To-Do list: form, status message, list -->
+  <section id="todo-section" class="panel">
+    <h2>To-Do List</h2>
+    <form id="task-form" class="task-form">
+      <input
+        id="task-input"
+        type="text"
+        placeholder="What do you need to do?"
+        aria-label="New task label"
+      />
+      <button type="submit" id="task-add">Add</button>
+    </form>
+    <p id="task-status" class="status" role="status" aria-live="polite"></p>
+    <ul id="task-list" class="task-list"></ul>
+  </section>
+
+  <!-- Quick links: form + link area -->
+  <section id="links-section" class="panel">
+    <h2>Quick Links</h2>
+    <form id="link-form" class="link-form">
+      <input
+        id="link-label-input"
+        type="text"
+        placeholder="Label"
+        aria-label="Quick link label"
+      />
+      <input
+        id="link-url-input"
+        type="text"
+        placeholder="example.com"
+        aria-label="Quick link URL"
+      />
+      <button type="submit" id="link-add">Add</button>
+    </form>
+    <p id="link-status" class="status" role="status" aria-live="polite"></p>
+    <div id="link-area" class="link-area"></div>
+  </section>
+
+  <footer>
+    <p>To-Do List Life Dashboard — Mini Course RevoU Software Engineering</p>
+  </footer>
+</body>
+</html>

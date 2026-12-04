@@ -1,0 +1,557 @@
+/* ============================================================
+   To-Do List Life Dashboard — css/style.css
+   Complete stylesheet: layout, theme tokens, components.
+   Light theme via :root custom properties; dark overrides
+   under [data-theme="dark"] on <html> (Requirement 5.1).
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   THEME TOKENS
+   ------------------------------------------------------------ */
+:root {
+  --bg: #f5f7fa;
+  --text: #1f2933;
+  --muted: #52606d;
+  --panel-bg: #ffffff;
+  --panel-border: #d9e2ec;
+  --accent: #b45309;
+  --accent-soft: rgba(180, 83, 9, 0.12);
+  --done-text: #9aa5b1;
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
+  --shadow: 0 4px 16px rgba(31, 41, 51, 0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --panel-bg: #1e293b;
+  --panel-border: #334155;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.18);
+  --done-text: #64748b;
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* ------------------------------------------------------------
+   BASE / RESET
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+  font-size: 1.1rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+p {
+  margin: 0.25rem 0;
+}
+
+/* ------------------------------------------------------------
+   LAYOUT (Requirement 10.1 — responsive grid/stack)
+   ------------------------------------------------------------ */
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.75rem 1.25rem;
+}
+
+main,
+body > .greeting,
+body > .panel {
+  width: 100%;
+}
+
+/* Page container: center a column with responsive width on
+   small screens (body becomes the grid at >=640px instead). */
+.greeting,
+.panel {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body > section {
+  padding: 0 1rem;
+}
+
+/* (Two-column layout is achieved by making body a grid at
+   wider breakpoints — see the responsive section below.) */
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.5rem 1.5rem;
+  margin-bottom: 1.25rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+/* ------------------------------------------------------------
+   THEME TOGGLE (top bar)
+   ------------------------------------------------------------ */
+#theme-toggle {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+}
+
+/* ------------------------------------------------------------
+   GREETING HEADER (Requirements 1.x, 6.x)
+   ------------------------------------------------------------ */
+.greeting {
+  text-align: center;
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.clock {
+  font-size: 2.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+#greeting-text {
+  font-size: 1.6rem;
+  margin: 0.75rem 0 0.5rem;
+}
+
+/* Name form */
+.name-form {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+#name-input {
+  width: min(240px, 100%);
+}
+
+/* ------------------------------------------------------------
+   FOCUS TIMER (Requirements 2.x)
+   ------------------------------------------------------------ */
+.timer-display {
+  font-size: 3.25rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.08em;
+  margin: 0.5rem 0 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ------------------------------------------------------------
+   FORMS: shared control styling
+   ------------------------------------------------------------ */
+input[type="text"],
+input[type="url"] {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1.1rem;
+  background: var(--accent);
+  color: #ffffff;
+  transition: filter 0.15s ease, background-color 0.15s ease,
+    border-color 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:active {
+  filter: brightness(0.95);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Secondary / neutral buttons: Stop, Reset, Clear, Cancel */
+#timer-stop,
+#timer-reset,
+#name-clear,
+.task-edit-cancel,
+.link-remove {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--panel-border);
+}
+
+#timer-stop:hover,
+#timer-reset:hover,
+#name-clear:hover,
+.task-edit-cancel:hover,
+.link-remove:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* Task/quick-link forms */
+.task-form,
+.link-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.task-form input[type="text"],
+.link-form input[type="text"] {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+#link-url-input {
+  flex: 2 1 220px;
+}
+
+/* ------------------------------------------------------------
+   INLINE STATUS MESSAGES (Requirements 7.2, 4.1)
+   ------------------------------------------------------------ */
+.status {
+  min-height: 1.4em;
+  color: var(--danger);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0;
+}
+
+/* ------------------------------------------------------------
+   TO-DO LIST (Requirements 3.x)
+   ------------------------------------------------------------ */
+.task-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+/* Requirement 3.3 — completed task strikethrough. */
+.task-item.done {
+  opacity: 0.65;
+}
+
+.task-item.done .task-label {
+  text-decoration: line-through;
+  color: var(--done-text);
+}
+
+.task-toggle {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.task-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  cursor: default;
+  user-select: none;
+}
+
+.task-edit {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.task-edit:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.task-delete,
+.link-remove {
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 0.3rem 0.6rem;
+  font-size: 1rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.task-delete:hover,
+.link-remove:hover {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.task-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 1.25rem 0;
+  font-style: italic;
+}
+
+/* Inline edit row */
+.task-edit-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.6rem;
+}
+
+.task-edit-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.task-edit-save {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.task-edit-cancel {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+/* ------------------------------------------------------------
+   QUICK LINKS (Requirements 4.x)
+   ------------------------------------------------------------ */
+.link-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* <a> styled as a button (Requirement 4.2). */
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+  background: var(--accent);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  transition: filter 0.15s ease, background-color 0.15s ease;
+}
+
+.link-button:visited {
+  color: #ffffff;
+}
+
+.link-button:hover {
+  filter: brightness(1.08);
+}
+
+.link-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.link-remove {
+  border-radius: 999px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.link-area-empty {
+  color: var(--muted);
+  font-style: italic;
+  width: 100%;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE (Requirement 10.1)
+   ------------------------------------------------------------ */
+/* Two-column dashboard for timer + todo on tablet+: the body
+   itself becomes the grid (header/greeting/links/footer span
+   both columns, timer and todo sit side by side). */
+@media (min-width: 640px) and (max-width: 1023px) {
+  body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  body > * {
+    margin-bottom: 0;
+  }
+
+  body > section,
+  .greeting {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .top-bar,
+  .greeting,
+  #links-section,
+  footer {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 1.5rem 2rem;
+  }
+
+  body > * {
+    margin-bottom: 0;
+  }
+
+  body > section,
+  .greeting {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .top-bar,
+  .greeting,
+  footer {
+    grid-column: 1 / -1;
+  }
+
+  /* Timer and links share the narrow left column; todo gets
+     the wide right column. */
+  #timer-section,
+  #links-section {
+    grid-column: 1;
+  }
+
+  #todo-section {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .clock {
+    font-size: 2.25rem;
+  }
+
+  .timer-display {
+    font-size: 2.5rem;
+  }
+
+  #greeting-text {
+    font-size: 1.35rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   REDUCED MOTION — respect user preference
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
